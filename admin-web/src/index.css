@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import 'leaflet/dist/leaflet.css';
+
+/* Global cursor and text selection rules to prevent I-beam cursor and caret selection on static text */
+*:not(input, textarea, [contenteditable], [contenteditable] *) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+*:not(input, textarea, [contenteditable], [contenteditable] *):not(a, button, [role="button"], select, label, .btn, .btn *, .cursor-pointer, .cursor-pointer *) {
+  cursor: default;
+}
+
+input, textarea, [contenteditable], [contenteditable] * {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+@theme {
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
+  --color-brand-950: #082f49;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full hover:bg-slate-600 transition-colors;
+}
+
+/* Components classes */
+.glass-panel {
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  @apply shadow-xl;
+}
+
+.glass-card {
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(30, 41, 59, 0.6);
+  @apply rounded-xl p-6 transition-all duration-300;
+}
+.glass-card:hover {
+  border-color: rgba(14, 165, 233, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.05), 0 4px 6px -4px rgba(14, 165, 233, 0.05);
+}
+
+.input-field {
+  @apply w-full rounded-lg px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none transition-all;
+  background-color: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgba(30, 41, 59, 1);
+}
+.input-field:focus {
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.5);
+  border-color: rgba(14, 165, 233, 1);
+}
+
+.btn-primary {
+  @apply px-4 py-2.5 text-white font-medium rounded-lg active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none;
+  background-image: linear-gradient(to right, var(--color-brand-600), #4f46e5);
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2), 0 4px 6px -4px rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+}
+.btn-primary:hover {
+  background-image: linear-gradient(to right, var(--color-brand-500), #6366f1);
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3), 0 4px 6px -4px rgba(14, 165, 233, 0.3);
+}
+
+.btn-secondary {
+  @apply px-4 py-2.5 text-slate-200 font-medium rounded-lg active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none;
+  background-color: #1e293b;
+  border: 1px solid rgba(51, 65, 85, 1);
+}
+.btn-secondary:hover {
+  background-color: #334155;
+  @apply text-white;
+}
+
+.btn-danger {
+  @apply px-4 py-2.5 text-white font-medium rounded-lg active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none;
+  background-color: #dc2626;
+  box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.1), 0 4px 6px -4px rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.btn-danger:hover {
+  background-color: #b91c1c;
+  box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.25), 0 4px 6px -4px rgba(239, 68, 68, 0.25);
+}
+
+/* Custom styles for Leaflet */
+.leaflet-container {
+  border-radius: 0.75rem !important;
+  border: 1px solid rgba(30, 41, 59, 1) !important;
+  background-color: #020617 !important;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background-color: #0f172a !important;
+  border: 1px solid rgba(30, 41, 59, 1) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+.leaflet-popup-close-button:hover {
+  color: #f1f5f9 !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

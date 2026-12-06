@@ -1,0 +1,1400 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "HTrack API Documentation",
+    "version": "1.0.0",
+    "description": "Production-ready Node.js/Express API documentation for HTrack Employee Tracking and Management Mobile Application"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/upload": {
+      "post": {
+        "summary": "Upload a single image, video, or document file",
+        "description": "Uploads a file (image, video, PDF, DOC, or DOCX) to Cloudinary or falls back to local storage.",
+        "tags": [
+          "Files / Uploads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The file to upload (Max 50MB)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "File uploaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "File uploaded successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string",
+                          "example": "http://localhost:3000/uploads/file-1718872089456.jpg"
+                        },
+                        "fileName": {
+                          "type": "string",
+                          "example": "selfie.jpg"
+                        },
+                        "mimetype": {
+                          "type": "string",
+                          "example": "image/jpeg"
+                        },
+                        "size": {
+                          "type": "integer",
+                          "example": 24567
+                        },
+                        "storage": {
+                          "type": "string",
+                          "example": "local"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid file type or no file uploaded)"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "summary": "Register a new user",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phoneNumber",
+                  "firstName",
+                  "lastName",
+                  "password"
+                ],
+                "properties": {
+                  "phoneNumber": {
+                    "type": "string",
+                    "example": "+3333333333"
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "example": "John"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Smith"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "john.smith@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "password123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered successfully"
+          },
+          "400": {
+            "description": "Validation error or User already registered"
+          }
+        }
+      }
+    },
+    "/auth/login-password": {
+      "post": {
+        "summary": "Login using password and email or phone number",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "identifier",
+                  "password"
+                ],
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "example": "admin@htrack.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "password123"
+                  },
+                  "deviceToken": {
+                    "type": "string"
+                  },
+                  "deviceInfo": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Logged in successfully"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        }
+      }
+    },
+    "/auth/send-otp": {
+      "post": {
+        "summary": "Request login OTP",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phoneNumber"
+                ],
+                "properties": {
+                  "phoneNumber": {
+                    "type": "string",
+                    "example": "+1111111111"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP sent successfully"
+          },
+          "404": {
+            "description": "User not registered"
+          }
+        }
+      }
+    },
+    "/auth/verify-otp": {
+      "post": {
+        "summary": "Verify login OTP and get JWT tokens",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phoneNumber",
+                  "code"
+                ],
+                "properties": {
+                  "phoneNumber": {
+                    "type": "string",
+                    "example": "+1111111111"
+                  },
+                  "code": {
+                    "type": "string",
+                    "example": "123456"
+                  },
+                  "deviceToken": {
+                    "type": "string"
+                  },
+                  "deviceInfo": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP verified successfully"
+          },
+          "400": {
+            "description": "Invalid or expired OTP"
+          }
+        }
+      }
+    },
+    "/auth/refresh-token": {
+      "post": {
+        "summary": "Refresh Access Token using Refresh Token",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "refreshToken"
+                ],
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token refreshed successfully"
+          },
+          "401": {
+            "description": "Invalid or expired refresh token"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke device session / Log out",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "refreshToken"
+                ],
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Logged out successfully"
+          }
+        }
+      }
+    },
+    "/auth/profile": {
+      "get": {
+        "summary": "Get profile of authenticated user",
+        "tags": [
+          "Authentication"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profile retrieved successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/employee/attendance/check-in": {
+      "post": {
+        "summary": "Clock in for the day (Employee only)",
+        "tags": [
+          "Employee / Attendance"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "checkInLatitude",
+                  "checkInLongitude",
+                  "checkInSelfieUrl"
+                ],
+                "properties": {
+                  "checkInLatitude": {
+                    "type": "number",
+                    "example": 12.9716
+                  },
+                  "checkInLongitude": {
+                    "type": "number",
+                    "example": 77.5946
+                  },
+                  "checkInSelfieUrl": {
+                    "type": "string",
+                    "example": "https://example.com/selfie.jpg"
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "example": "Clocking in from office"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employee/attendance/check-out": {
+      "post": {
+        "summary": "Clock out for the day (Employee only)",
+        "tags": [
+          "Employee / Attendance"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "checkOutLatitude",
+                  "checkOutLongitude",
+                  "checkOutSelfieUrl"
+                ],
+                "properties": {
+                  "checkOutLatitude": {
+                    "type": "number",
+                    "example": 12.9716
+                  },
+                  "checkOutLongitude": {
+                    "type": "number",
+                    "example": 77.5946
+                  },
+                  "checkOutSelfieUrl": {
+                    "type": "string",
+                    "example": "https://example.com/checkout-selfie.jpg"
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "example": "Leaving office"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employee/attendance/today": {
+      "get": {
+        "summary": "Get today's attendance status (Employee only)",
+        "tags": [
+          "Employee / Attendance"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/attendance/history": {
+      "get": {
+        "summary": "Get attendance history (Employee only)",
+        "tags": [
+          "Employee / Attendance"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/tasks": {
+      "get": {
+        "summary": "Retrieve list of tasks assigned to current employee (Employee only)",
+        "tags": [
+          "Employee / Tasks"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/tasks/{id}": {
+      "get": {
+        "summary": "Get task details (Employee only)",
+        "tags": [
+          "Employee / Tasks"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/tasks/{id}/status": {
+      "patch": {
+        "summary": "Update task status (Employee only)",
+        "tags": [
+          "Employee / Tasks"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Task ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PENDING",
+                      "IN_PROGRESS",
+                      "COMPLETED",
+                      "REJECTED",
+                      "APPROVED"
+                    ],
+                    "example": "IN_PROGRESS"
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "example": "Started working on this task"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employee/locations/update": {
+      "post": {
+        "summary": "Track / update employee location (Employee only)",
+        "tags": [
+          "Employee / Locations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "latitude",
+                  "longitude",
+                  "accuracy",
+                  "batteryPercentage",
+                  "networkStatus"
+                ],
+                "properties": {
+                  "latitude": {
+                    "type": "number",
+                    "example": 12.9716
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "example": 77.5946
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "example": 10
+                  },
+                  "batteryPercentage": {
+                    "type": "number",
+                    "example": 95
+                  },
+                  "networkStatus": {
+                    "type": "string",
+                    "example": "WIFI"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employee/locations/history": {
+      "get": {
+        "summary": "Get self location tracking history (Employee only)",
+        "tags": [
+          "Employee / Locations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/locations/current": {
+      "get": {
+        "summary": "Get self current location (Employee only)",
+        "tags": [
+          "Employee / Locations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/reports": {
+      "post": {
+        "summary": "Submit a new daily report (Employee only)",
+        "tags": [
+          "Employee / Reports"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "content",
+                  "reportDate"
+                ],
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "example": "Completed the core endpoints for the attendance feature and ran tests."
+                  },
+                  "reportDate": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "2026-06-29"
+                  },
+                  "attachments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "fileUrl",
+                        "fileName"
+                      ],
+                      "properties": {
+                        "fileUrl": {
+                          "type": "string",
+                          "example": "https://example.com/report-attachment.pdf"
+                        },
+                        "fileName": {
+                          "type": "string",
+                          "example": "report.pdf"
+                        },
+                        "fileType": {
+                          "type": "string",
+                          "example": "application/pdf"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Retrieve list of self daily reports (Employee only)",
+        "tags": [
+          "Employee / Reports"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/reports/{id}": {
+      "get": {
+        "summary": "Get self daily report details by ID (Employee only)",
+        "tags": [
+          "Employee / Reports"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/notifications": {
+      "get": {
+        "summary": "Fetch self notifications (Employee only)",
+        "tags": [
+          "Employee / Notifications"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/notifications/{id}/read": {
+      "patch": {
+        "summary": "Mark notification as read (Employee only)",
+        "tags": [
+          "Employee / Notifications"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/employee/notifications/register-token": {
+      "post": {
+        "summary": "Register FCM token for push notifications (Employee only)",
+        "tags": [
+          "Employee / Notifications"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "fcmToken"
+                ],
+                "properties": {
+                  "fcmToken": {
+                    "type": "string",
+                    "example": "fcm-token-123456"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employee/profile": {
+      "patch": {
+        "summary": "Update profile of authenticated employee (Employee only)",
+        "tags": [
+          "Employee / Profile"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string",
+                    "example": "John"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Smith"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "john.smith@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "newpassword123"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "summary": "Retrieve list of employees (Admin/Manager only)",
+        "tags": [
+          "Admin / Employee Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a new employee (Admin/Manager only)",
+        "tags": [
+          "Admin / Employee Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phoneNumber",
+                  "firstName",
+                  "lastName",
+                  "roleName"
+                ],
+                "properties": {
+                  "phoneNumber": {
+                    "type": "string",
+                    "example": "+3333333333"
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "example": "Jane"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Doe"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "jane.doe@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "password123"
+                  },
+                  "roleName": {
+                    "type": "string",
+                    "enum": [
+                      "ADMIN",
+                      "MANAGER",
+                      "EMPLOYEE"
+                    ],
+                    "example": "EMPLOYEE"
+                  },
+                  "managerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "8b7fa345-4567-4567-4567-1234567890ab"
+                  },
+                  "department": {
+                    "type": "string",
+                    "example": "Engineering"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users/{id}": {
+      "get": {
+        "summary": "Get employee details by ID (Admin/Manager only)",
+        "tags": [
+          "Admin / Employee Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update employee details by ID (Admin/Manager only)",
+        "tags": [
+          "Admin / Employee Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "User ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phoneNumber": {
+                    "type": "string",
+                    "example": "+3333333333"
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "example": "Jane"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Doe"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "jane.doe@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "newpassword123"
+                  },
+                  "roleName": {
+                    "type": "string",
+                    "enum": [
+                      "ADMIN",
+                      "MANAGER",
+                      "EMPLOYEE"
+                    ],
+                    "example": "EMPLOYEE"
+                  },
+                  "managerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "8b7fa345-4567-4567-4567-1234567890ab"
+                  },
+                  "department": {
+                    "type": "string",
+                    "example": "Product"
+                  },
+                  "isActive": {
+                    "type": "boolean",
+                    "example": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a user by ID (Admin only)",
+        "tags": [
+          "Admin / Employee Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/attendance/overview": {
+      "get": {
+        "summary": "Get today's attendance summary (Admin/Manager only)",
+        "tags": [
+          "Admin / Attendance Overview"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/attendance/employees": {
+      "get": {
+        "summary": "Get live list of employee attendance status for today (Admin/Manager only)",
+        "tags": [
+          "Admin / Attendance Overview"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/tasks": {
+      "get": {
+        "summary": "Retrieve list of tasks (Admin/Manager only)",
+        "tags": [
+          "Admin / Task Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a new task (Admin/Manager only)",
+        "tags": [
+          "Admin / Task Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "priority",
+                  "assignedToId"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Verify API endpoints"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Run verification checks on attendance and location APIs"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "LOW",
+                      "MEDIUM",
+                      "HIGH",
+                      "CRITICAL"
+                    ],
+                    "example": "HIGH"
+                  },
+                  "assignedToId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "8b7fa345-4567-4567-4567-1234567890ab"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-06-30T18:30:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/tasks/{id}": {
+      "patch": {
+        "summary": "Update task details by ID (Admin/Manager only)",
+        "tags": [
+          "Admin / Task Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Task ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Verify API endpoints"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Run verification checks on attendance and location APIs"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PENDING",
+                      "IN_PROGRESS",
+                      "COMPLETED",
+                      "REJECTED",
+                      "APPROVED"
+                    ],
+                    "example": "IN_PROGRESS"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "LOW",
+                      "MEDIUM",
+                      "HIGH",
+                      "CRITICAL"
+                    ],
+                    "example": "CRITICAL"
+                  },
+                  "assignedToId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "8b7fa345-4567-4567-4567-1234567890ab"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-06-30T18:30:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a task (Admin/Manager only)",
+        "tags": [
+          "Admin / Task Management"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/reports": {
+      "get": {
+        "summary": "Retrieve daily reports (Admin/Manager only)",
+        "tags": [
+          "Admin / Reports & Analytics"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/reports/{id}": {
+      "get": {
+        "summary": "Get daily report by ID (Admin/Manager only)",
+        "tags": [
+          "Admin / Reports & Analytics"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/analytics": {
+      "get": {
+        "summary": "Retrieve dashboard metrics (Admin/Manager only)",
+        "tags": [
+          "Admin / Reports & Analytics"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/audit": {
+      "get": {
+        "summary": "Retrieve system audit logs (Admin only)",
+        "tags": [
+          "Admin / Reports & Analytics"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/settings": {
+      "get": {
+        "summary": "Retrieve system configurations (Admin/Manager only)",
+        "tags": [
+          "Admin / Settings"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update system configurations (Admin/Manager only)",
+        "tags": [
+          "Admin / Settings"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "theme": {
+                    "type": "string",
+                    "example": "dark"
+                  },
+                  "gpsTrackingIntervalMinutes": {
+                    "type": "number",
+                    "example": 15
+                  },
+                  "notificationsEnabled": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "maintenanceMode": {
+                    "type": "boolean",
+                    "example": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/locations/current": {
+      "get": {
+        "summary": "Get current locations of employees (Admin/Manager only)",
+        "tags": [
+          "Admin / Location Tracking"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "employeeIds",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated list of employee IDs (optional)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current locations retrieved successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/admin/locations/history": {
+      "get": {
+        "summary": "Get employee location tracking history (Admin/Manager only)",
+        "tags": [
+          "Admin / Location Tracking"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "employeeId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Employee ID"
+          },
+          {
+            "in": "query",
+            "name": "startDate",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Start date filter (optional)"
+          },
+          {
+            "in": "query",
+            "name": "endDate",
+            "schema": {
+              "type": "string"
+            },
+            "description": "End date filter (optional)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History retrieved successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}

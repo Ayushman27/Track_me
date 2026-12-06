@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>HTrack - Brand Identity Wallpaper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f7f9fb",
+                    "outline": "#777587",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-tint": "#4d44e3",
+                    "outline-variant": "#c7c4d8",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed": "#d3e4fe",
+                    "background": "#f7f9fb",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#89f5e7",
+                    "surface-bright": "#f7f9fb",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#00524b",
+                    "on-primary-container": "#dad7ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-container": "#54647a",
+                    "inverse-primary": "#c3c0ff",
+                    "on-background": "#191c1e",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-low": "#f2f4f6",
+                    "inverse-surface": "#2d3133",
+                    "primary": "#3525cd",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eceef0",
+                    "on-surface-variant": "#464555",
+                    "secondary": "#505f76",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#006c63",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "on-tertiary-container": "#81eddf",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-tertiary-fixed": "#00201d",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "secondary-container": "#d0e1fb",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#6bd8cb",
+                    "on-secondary-fixed-variant": "#38485d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "container-padding": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000; /* Fallback */
+        }
+        
+        .wallpaper-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLvzHyqxlydrghq3KsUgF0bHYmBf50iMOScK4fR2qK136NIqSUvVDV2hT6io0mWEvEt-CHStTf2yDKDANxN6jGFBJWt1SdgjAtSXdZBvQuyos2yUEior9lYmO4_P84_U4gDyQY7mh_mZg1TL9wZUXe5Y3xMEUs7pYNbA-vjbuAqXEFm8_3Ofl2sebaPIXd1pAU8QzvbZIGvsH57dbYCzg3aSui-qlrC-0Rm9GVmaAFc5qeH_Z6oNAuIWwg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+            /* Subtle entry animation for high-end feel */
+            animation: subtleZoom 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtleZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        /* Material Symbols Base */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        /* Hide Scrollbars */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-black">
+<!-- 
+        CLEAN FULL-SCREEN VIEW
+        The following div acts as the immersive background canvas.
+        No UI elements or overlays are rendered as per the user's specific request
+        to show only the high-fidelity 'Deep Dark Glassmorphism' wallpaper.
+    -->
+<div aria-hidden="true" class="wallpaper-canvas"></div>
+<!-- 
+        Accessibility Layer: 
+        Hidden from visual view but maintains document structure 
+    -->
+<main class="sr-only">
+<h1>Workforce Pro - Brand Identity Visual</h1>
+<p>A full-screen high-fidelity wallpaper featuring deep midnight blue and electric indigo fluid 3D geometric shapes with glassmorphism effects.</p>
+</main>
+<script>
+        // Micro-interaction: Subtle parallax on mouse move or tilt
+        document.addEventListener('mousemove', (e) => {
+            const canvas = document.querySelector('.wallpaper-canvas');
+            const moveX = (e.clientX - window.innerWidth / 2) / 50;
+            const moveY = (e.clientY - window.innerHeight / 2) / 50;
+            canvas.style.transform = `scale(1.05) translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Device Orientation for mobile parallax
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener('deviceorientation', (event) => {
+                const canvas = document.querySelector('.wallpaper-canvas');
+                const tiltX = event.beta / 5; // front-back tilt
+                const tiltY = event.gamma / 5; // left-right tilt
+                canvas.style.transform = `scale(1.05) translate(${tiltY}px, ${tiltX}px)`;
+            }, true);
+        }
+    </script>
+</body></html>

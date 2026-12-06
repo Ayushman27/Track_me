@@ -1,0 +1,106 @@
+{
+    "search_metadata":  {
+                            "id":  "6a5d01cf69819d9375f65581",
+                            "status":  "Success",
+                            "json_endpoint":  "https://serpapi.com/searches/G5EKJnxK6u1WmG-oiHnLEg/6a5d01cf69819d9375f65581.json",
+                            "created_at":  "2026-07-19 16:56:47 UTC",
+                            "processed_at":  "2026-07-19 16:56:47 UTC",
+                            "google_local_url":  "https://www.google.com/search?q=lalbagh\u0026hl=en\u0026gl=us\u0026udm=1",
+                            "raw_html_file":  "https://serpapi.com/searches/G5EKJnxK6u1WmG-oiHnLEg/6a5d01cf69819d9375f65581.html",
+                            "total_time_taken":  1.41
+                        },
+    "search_parameters":  {
+                              "engine":  "google_local",
+                              "q":  "lalbagh",
+                              "google_domain":  "google.com",
+                              "hl":  "en",
+                              "gl":  "us",
+                              "device":  "desktop"
+                          },
+    "local_map":  {
+                      "gps_coordinates":  {
+                                              "latitude":  18.97902595325528,
+                                              "longitude":  83.9794921875
+                                          }
+                  },
+    "local_results":  [
+                          {
+                              "position":  1,
+                              "rating":  4.4,
+                              "reviews":  177000,
+                              "reviews_original":  "(177K)",
+                              "description":  "Landscaped gardens \u0026 famous glasshouse",
+                              "thumbnail":  "https://serpapi.com/searches/6a5d01cf69819d9375f65581/images/xI5DZdQ6aYgOElEEyvz9vVsFVE5O8F69zlZ-TYMUJcM.jpeg",
+                              "thumbnail_large":  "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm3g9i1heAJvKjk26g8v3jD2kcwGgtuAPG9iq60GwKfa7vDn_ZOrepFBV3WpZctOAZxrao_ti14yf80RuSlJ6V8zIh9ntu9Dr3aBWW20ff6KjrQbR53rBoGT1RafGAqubBd6iHK=w1000-h1000-c-n",
+                              "place_id":  "10236976183492197922",
+                              "place_id_search":  "https://serpapi.com/search.json?device=desktop\u0026engine=google_local\u0026gl=us\u0026google_domain=google.com\u0026hl=en\u0026ludocid=10236976183492197922\u0026q=lalbagh",
+                              "provider_id":  "/m/051wp4",
+                              "gps_coordinates":  {
+                                                      "latitude":  12.949416,
+                                                      "longitude":  77.58468
+                                                  },
+                              "title":  "Lalbagh Botanical Garden",
+                              "type":  "Botanical garden",
+                              "address":  "Bengaluru, Karnataka, India",
+                              "hours":  "Closed · Opens 5 AM Mon"
+                          },
+                          {
+                              "position":  2,
+                              "rating":  4.5,
+                              "reviews":  3100,
+                              "reviews_original":  "(3.1K)",
+                              "description":  "Garden greenhouse mimicking a lost icon",
+                              "thumbnail":  "https://serpapi.com/searches/6a5d01cf69819d9375f65581/images/tYpHOhDT905mPd44zQ_a4qljt9vYVHFksMSsjOA4l_8.jpeg",
+                              "thumbnail_large":  "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmXKjSWhHY4BWiQDCiyJ9c-rs7CanuLdXiUKfERSMHcAz4dy2KlN76HSkVD1tR1KL11f9ytQN7UUeLuSBc25Qs8A_8zYXaJRy_xpMBLVRKDiPPhF-8lrl5DJSmhVsHcvRlsrLBBIA=w1000-h1000-c-n",
+                              "place_id":  "13751221303215154735",
+                              "place_id_search":  "https://serpapi.com/search.json?device=desktop\u0026engine=google_local\u0026gl=us\u0026google_domain=google.com\u0026hl=en\u0026ludocid=13751221303215154735\u0026q=lalbagh",
+                              "provider_id":  "/g/11f4qy4tgs",
+                              "gps_coordinates":  {
+                                                      "latitude":  12.949791,
+                                                      "longitude":  77.586642
+                                                  },
+                              "title":  "Glass House (Lalbagh)",
+                              "type":  "Botanical garden",
+                              "address":  "Bengaluru, Karnataka, India",
+                              "hours":  "Closed · Opens 6 AM Mon"
+                          },
+                          {
+                              "position":  3,
+                              "rating":  4.5,
+                              "reviews":  32000,
+                              "reviews_original":  "(32K)",
+                              "description":  "17th-century fort with art \u0026 antiques",
+                              "thumbnail":  "https://serpapi.com/searches/6a5d01cf69819d9375f65581/images/qSapYMxXS8gl_TsDnYTM5UDJQzS2gGlQbBGPZ2nrMIE.jpeg",
+                              "thumbnail_large":  "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWkOFsX1CjcBipxUJrNVKz_70d6a7Dg3bwXlF2NbZweeolgqev-aEDmPFm2vTSQzJJ-c5YEJvcd4w-YYT5vcEh-Rb8Dy88aT09U5BJzliQBUpK7qN9o9OPv9ag4bAxfEo4lEWXOP=w1000-h1000-c-n",
+                              "place_id":  "5626739141491746914",
+                              "place_id_search":  "https://serpapi.com/search.json?device=desktop\u0026engine=google_local\u0026gl=us\u0026google_domain=google.com\u0026hl=en\u0026ludocid=5626739141491746914\u0026q=lalbagh",
+                              "provider_id":  "/m/05db_l",
+                              "gps_coordinates":  {
+                                                      "latitude":  23.71886,
+                                                      "longitude":  90.38816
+                                                  },
+                              "title":  "Lalbagh Fort",
+                              "type":  "Historical landmark",
+                              "address":  "Dhaka, Bangladesh",
+                              "hours":  "Closed · Opens 2 PM Mon"
+                          },
+                          {
+                              "position":  4,
+                              "rating":  4.5,
+                              "reviews":  2900,
+                              "reviews_original":  "(2.9K)",
+                              "description":  "Onsite services",
+                              "thumbnail":  "https://serpapi.com/searches/6a5d01cf69819d9375f65581/images/PQcdKOkrkCprZ45HRKe-vavRLTBFXz_Bmm-TIWcgsqA.jpeg",
+                              "thumbnail_large":  "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWl-UsulZk0xlgRyeVxxHYNfjf2XK04E38Rgu7YsADQpvxu5urh-fBxIsN-QsrPF1XV3fNNfvCZAioVTO9IES_N9ZeEfOZwfRdXhidrRB79jMbAu17fPXmpLnhE2VL1LjAmbhA=w1000-h1000-c-n",
+                              "place_id":  "15523311317558529444",
+                              "place_id_search":  "https://serpapi.com/search.json?device=desktop\u0026engine=google_local\u0026gl=us\u0026google_domain=google.com\u0026hl=en\u0026ludocid=15523311317558529444\u0026q=lalbagh",
+                              "provider_id":  "/g/11d_8cn8mf",
+                              "gps_coordinates":  {
+                                                      "latitude":  12.946287,
+                                                      "longitude":  77.580061
+                                                  },
+                              "title":  "Lalbagh",
+                              "type":  "Subway station"
+                          }
+                      ]
+}

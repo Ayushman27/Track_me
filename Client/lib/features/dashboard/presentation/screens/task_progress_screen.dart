@@ -214,7 +214,7 @@ class _TaskProgressScreenState extends ConsumerState<TaskProgressScreen> {
                     TileLayer(
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.htrack.app',
+                      userAgentPackageName: 'com.trackme.app',
                     ),
                     if (destinationLatLng != null)
                       CircleLayer(

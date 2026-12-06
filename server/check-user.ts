@@ -1,7 +1,7 @@
 import prisma from './src/config/db';
 
 async function check() {
-  const admin = await prisma.user.findFirst({ where: { email: 'admin@htrack.com' } });
+  const admin = await prisma.user.findFirst({ where: { email: 'admin@trackme.com' } });
   console.log('Old Admin CompanyId:', admin?.companyId);
 
   const ayushman = await prisma.user.findFirst({ where: { email: 'ayushmanpatro@hutechsolutions.in' } });

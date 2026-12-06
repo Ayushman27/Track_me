@@ -1,6 +1,6 @@
 {
-    "name": "htrack",
-    "short_name": "htrack",
+    "name": "Track_me",
+    "short_name": "Track_me",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

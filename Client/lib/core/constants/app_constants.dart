@@ -1,11 +1,11 @@
-/// Core application-level constants for HTrack.
+/// Core application-level constants for Track_me.
 /// Do NOT store sensitive values (API keys, secrets) here.
 /// Use environment config or secure storage for those.
 class AppConstants {
   AppConstants._();
 
   // ── App Meta ──────────────────────────────────────────────
-  static const String appName = 'HTrack';
+  static const String appName = 'Track_me';
   static const String appVersion = '1.0.0';
   static const String companyName = 'Humantech Solutions India Pvt. Ltd.';
 

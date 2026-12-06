@@ -68,7 +68,7 @@ class PdfReportGenerator {
                             ),
                           ),
                           pw.Text(
-                            'HTrack Workforce Management',
+                            'Track_me Workforce Management',
                             style: const pw.TextStyle(
                               fontSize: 10,
                               color: PdfColors.grey700,
@@ -481,7 +481,7 @@ class PdfReportGenerator {
                           ),
                         ),
                         pw.Text(
-                          'HTrack Workforce Management',
+                          'Track_me Workforce Management',
                           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
                         ),
                       ],

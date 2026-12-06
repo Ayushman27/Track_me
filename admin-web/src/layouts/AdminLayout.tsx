@@ -109,7 +109,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
             title={isSidebarCollapsed ? "Expand Sidebar" : undefined}
           >
             <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center bg-slate-900 border border-slate-800 shadow-md flex-shrink-0">
-              <img src={logo} alt="HTrack Logo" className="w-8 h-8 object-contain flex-shrink-0" />
+              <img src={logo} alt="Track_me Logo" className="w-8 h-8 object-contain flex-shrink-0" />
             </div>
             {!isSidebarCollapsed && (
               <span className="font-bold text-lg tracking-tight text-white truncate animate-fade-in">
@@ -196,7 +196,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
           <div className="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-slate-900/80">
             <div className="flex items-center gap-2 overflow-hidden">
               <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center bg-slate-900 border border-slate-800 shadow-md">
-                <img src={logo} alt="HTrack Logo" className="w-8 h-8 object-contain flex-shrink-0" />
+                <img src={logo} alt="Track_me Logo" className="w-8 h-8 object-contain flex-shrink-0" />
               </div>
               <span className="font-bold text-lg tracking-tight text-white">
                 Admin

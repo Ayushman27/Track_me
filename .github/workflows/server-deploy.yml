@@ -17,14 +17,14 @@ jobs:
 
       - name: Pull latest code on server
         run: |
-          cd /home/ubuntu/Htrack
-          sudo chown -R ubuntu:ubuntu /home/ubuntu/Htrack
+          cd /home/ubuntu/Track_me
+          sudo chown -R ubuntu:ubuntu /home/ubuntu/Track_me
           git fetch origin Ayushman
           git reset --hard origin/Ayushman
           echo "Latest commit: $(git log -1 --oneline)"
 
       - name: Run Deployment script
         run: |
-          cd /home/ubuntu/Htrack
+          cd /home/ubuntu/Track_me
           chmod +x deploy.sh
           bash -x ./deploy.sh

@@ -161,7 +161,7 @@ class LocationNotifier extends StateNotifier<CurrentLocationState> {
           'format': 'json',
           'accept-language': 'en',
         },
-        options: Options(headers: {'User-Agent': 'HTrack_App/1.0'}),
+        options: Options(headers: {'User-Agent': 'Track_me_App/1.0'}),
       );
       if (response.data != null && response.data['display_name'] != null) {
         final address = response.data['display_name'].toString();

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_text_styles.dart';
 
-/// HTrack Material 3 theme configuration.
+/// Track_me Material 3 theme configuration.
 class AppTheme {
   AppTheme._();
 

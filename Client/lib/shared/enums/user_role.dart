@@ -1,4 +1,4 @@
-/// HTrack user roles matching the backend role definitions.
+/// Track_me user roles matching the backend role definitions.
 enum UserRole {
   admin,
   manager,

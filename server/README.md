@@ -1,6 +1,6 @@
-# HTrack Backend
+# Track_me Backend
 
-A production-ready, clean, scalable modular monolithic backend built with Node.js, Express, TypeScript, Prisma, and PostgreSQL (Supabase) for the **HTrack - Employee Tracking & Management App**.
+A production-ready, clean, scalable modular monolithic backend built with Node.js, Express, TypeScript, Prisma, and PostgreSQL (Supabase) for the **Track_me - Employee Tracking & Management App**.
 
 ## Table of Contents
 
@@ -121,10 +121,10 @@ Build and run using the production Dockerfile:
 
 ```bash
 # Build the Docker image
-docker build -t htrack-backend .
+docker build -t track_me-backend .
 
 # Run the Docker container
-docker run -p 3000:3000 --env-file .env htrack-backend
+docker run -p 3000:3000 --env-file .env track_me-backend
 ```
 
 ---

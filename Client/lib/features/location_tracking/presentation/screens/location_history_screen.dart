@@ -256,7 +256,7 @@ class _LocationHistoryScreenState extends ConsumerState<LocationHistoryScreen> {
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.humantech.htrack',
+            userAgentPackageName: 'com.humantech.trackme',
             tileBuilder: isDark
                 ? (context, tileWidget, tile) {
                     return ColorFiltered(
@@ -451,7 +451,7 @@ class _LocationHistoryScreenState extends ConsumerState<LocationHistoryScreen> {
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.humantech.htrack',
+            userAgentPackageName: 'com.humantech.trackme',
             tileBuilder: isDark
                 ? (context, tileWidget, tile) {
                     return ColorFiltered(
@@ -634,7 +634,7 @@ class _TimelineItemState extends State<_TimelineItem> {
         },
         options: Options(
           headers: {
-            'User-Agent': 'HTrack_App/1.0',
+            'User-Agent': 'Track_me_App/1.0',
           },
           receiveTimeout: const Duration(seconds: 5),
           connectTimeout: const Duration(seconds: 5),

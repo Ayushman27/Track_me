@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// HTrack typography — all text styles in one place.
+/// Track_me typography — all text styles in one place.
 /// Optimized for a Premium, Enterprise experience.
 class AppTextStyles {
   AppTextStyles._();

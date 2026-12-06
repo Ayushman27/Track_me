@@ -66,7 +66,7 @@ router.post('/signup', validateRequest(signupSchema), controller.signup);
  *             properties:
  *               identifier:
  *                 type: string
- *                 example: "admin@htrack.com"
+ *                 example: "admin@trackme.com"
  *               password:
  *                 type: string
  *                 example: "password123"

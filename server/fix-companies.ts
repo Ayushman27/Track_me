@@ -1,7 +1,7 @@
 import prisma from './src/config/db';
 
 async function fixCompanies() {
-  const oldAdminId = '6ef6e4c3-c65f-4b95-b31a-12520b722470'; // admin@htrack.com
+  const oldAdminId = '6ef6e4c3-c65f-4b95-b31a-12520b722470'; // admin@trackme.com
   const newAdminId = '1c081c88-e690-4582-bcd6-6ad86cec09a1'; // uni@gmail.com
   
   // 1. Create a new company for the old admin

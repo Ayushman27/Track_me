@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:htrack/core/constants/api_endpoints.dart';
-import 'package:htrack/core/network/api_service.dart';
+import 'package:track_me/core/constants/api_endpoints.dart';
+import 'package:track_me/core/network/api_service.dart';
 
 final systemRemoteDatasourceProvider = Provider<SystemRemoteDatasource>((ref) {
   return SystemRemoteDatasource(ref.read(apiServiceProvider));

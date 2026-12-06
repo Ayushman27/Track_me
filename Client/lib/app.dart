@@ -4,8 +4,8 @@ import 'core/routes/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'shared/providers/theme_provider.dart';
 
-class HTrackApp extends ConsumerWidget {
-  const HTrackApp({super.key});
+class TrackMeApp extends ConsumerWidget {
+  const TrackMeApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -13,7 +13,7 @@ class HTrackApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp.router(
-      title: 'HTrack',
+      title: 'Track_me',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

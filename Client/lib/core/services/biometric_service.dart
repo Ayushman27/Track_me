@@ -23,7 +23,7 @@ class BiometricService {
   Future<bool> authenticate() async {
     try {
       final authenticated = await _auth.authenticate(
-        localizedReason: 'Authenticate to unlock HTrack',
+        localizedReason: 'Authenticate to unlock Track_me',
         persistAcrossBackgrounding: true,
         biometricOnly: false,
       );

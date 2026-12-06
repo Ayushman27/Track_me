@@ -2,9 +2,9 @@
 
 set -e
 
-APP_DIR="/home/ubuntu/Htrack"
-CONTAINER_NAME="htrac"
-IMAGE_NAME="htrac"
+APP_DIR="/home/ubuntu/Track_me"
+CONTAINER_NAME="track_me"
+IMAGE_NAME="track_me"
 
 echo "Starting Backend Deployment..."
 

@@ -8,7 +8,7 @@ export const prisma =
   new PrismaClient({
     datasources: {
       db: {
-        url: env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/htrack?schema=public'
+        url: env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/track_me?schema=public'
       }
     },
     log: env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],

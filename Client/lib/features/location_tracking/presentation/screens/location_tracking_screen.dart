@@ -250,7 +250,7 @@ class _LocationTrackingScreenState extends ConsumerState<LocationTrackingScreen>
                 children: [
                   TileLayer(
                     urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'com.humantech.htrack',
+                    userAgentPackageName: 'com.humantech.trackme',
                     tileBuilder: isDark ? (context, tileWidget, tile) {
                       return ColorFiltered(
                         colorFilter: const ColorFilter.matrix([

@@ -219,7 +219,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                               width: double.infinity,
                               child: TextButton.icon(
                                 onPressed: () async {
-                                  final uri = Uri.parse('https://htrack.hutechsolutions.in/');
+                                  final uri = Uri.parse('https://trackme.hutechsolutions.in/');
                                   if (await canLaunchUrl(uri)) {
                                     await launchUrl(uri, mode: LaunchMode.externalApplication);
                                   }

@@ -20,7 +20,7 @@ const getDatabaseUrl = () => {
     return `postgresql://${url}`;
   }
   
-  return 'postgresql://postgres:postgres@localhost:5432/htrack?schema=public';
+  return 'postgresql://postgres:postgres@localhost:5432/track_me?schema=public';
 };
 
 const parsedDatabaseUrl = getDatabaseUrl();
@@ -35,8 +35,8 @@ export const env = {
   PORT: clean(process.env.PORT, '3000'),
   NODE_ENV: clean(process.env.NODE_ENV, 'development'),
   DATABASE_URL: getDatabaseUrl(),
-  JWT_ACCESS_SECRET: clean(process.env.JWT_ACCESS_SECRET, 'htrack_access_token_secret_key_change_me_in_production'),
-  JWT_REFRESH_SECRET: clean(process.env.JWT_REFRESH_SECRET, 'htrack_refresh_token_secret_key_change_me_in_production'),
+  JWT_ACCESS_SECRET: clean(process.env.JWT_ACCESS_SECRET, 'track_me_access_token_secret_key_change_me_in_production'),
+  JWT_REFRESH_SECRET: clean(process.env.JWT_REFRESH_SECRET, 'track_me_refresh_token_secret_key_change_me_in_production'),
   JWT_ACCESS_EXPIRES_IN: clean(process.env.JWT_ACCESS_EXPIRES_IN, '15m'),
   JWT_REFRESH_EXPIRES_IN: clean(process.env.JWT_REFRESH_EXPIRES_IN, '7d'),
   TWILIO_ACCOUNT_SID: clean(process.env.TWILIO_ACCOUNT_SID, ''),

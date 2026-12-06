@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// HTrack design system colour tokens.
+/// Track_me design system colour tokens.
 /// Redesigned for a Premium Enterprise Workforce Management Platform.
 class AppColors {
   AppColors._();

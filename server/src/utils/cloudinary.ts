@@ -30,7 +30,7 @@ export const uploadFile = async (
   filePath: string,
   fileName: string,
   requestHost: string,
-  folder: string = 'htrack'
+  folder: string = 'track_me'
 ): Promise<UploadResult> => {
   try {
     if (isCloudinaryConfigured) {

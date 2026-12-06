@@ -430,7 +430,7 @@ class _AdminFullMapScreenState extends ConsumerState<AdminFullMapScreen> {
                 children: [
                   TileLayer(
                     urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'com.humantech.htrack',
+                    userAgentPackageName: 'com.humantech.trackme',
                   ),
                   MarkerLayer(
                     markers: filteredLocations.map((emp) {

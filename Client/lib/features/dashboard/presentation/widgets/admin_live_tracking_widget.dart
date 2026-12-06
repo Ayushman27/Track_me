@@ -161,7 +161,7 @@ class _AdminLiveTrackingWidgetState extends ConsumerState<AdminLiveTrackingWidge
                       children: [
                         TileLayer(
                           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                          userAgentPackageName: 'com.humantech.htrack',
+                          userAgentPackageName: 'com.humantech.trackme',
                         ),
                         MarkerLayer(
                           markers: locations.map((emp) {

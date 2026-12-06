@@ -126,7 +126,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> with SingleTi
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
-                              'Welcome to HTrack',
+                              'Welcome to Track_me',
                               style: AppTextStyles.headingLarge.copyWith(
                                 fontSize: isShortScreen ? 24 : 32,
                                 fontWeight: FontWeight.w900,

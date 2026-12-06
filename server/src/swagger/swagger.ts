@@ -5,9 +5,9 @@ const options: swaggerJSDoc.Options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'HTrack API Documentation',
+      title: 'Track_me API Documentation',
       version: '1.0.0',
-      description: 'Production-ready Node.js/Express API documentation for HTrack Employee Tracking and Management Mobile Application',
+      description: 'Production-ready Node.js/Express API documentation for Track_me Employee Tracking and Management Mobile Application',
     },
     servers: [
       {

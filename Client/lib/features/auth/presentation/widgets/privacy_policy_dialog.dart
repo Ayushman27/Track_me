@@ -51,7 +51,7 @@ class PrivacyPolicyDialog extends StatelessWidget {
 
               // Description
               Text(
-                'To provide real-time workforce, attendance, and task features, HTrack requests access to the following resources. Please accept to proceed with login.',
+                'To provide real-time workforce, attendance, and task features, Track_me requests access to the following resources. Please accept to proceed with login.',
                 style: AppTextStyles.bodyMedium.copyWith(
                   color: isDark ? AppColors.textSecondaryDark : AppColors.grey600,
                 ),

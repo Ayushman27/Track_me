@@ -1,4 +1,4 @@
-package com.example.htrack
+package com.example.trackme
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

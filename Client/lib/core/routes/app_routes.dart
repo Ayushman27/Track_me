@@ -1,4 +1,4 @@
-/// All named route paths for HTrack.
+/// All named route paths for Track_me.
 /// Always use these constants — never hardcode path strings.
 class AppRoutes {
   AppRoutes._();

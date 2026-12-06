@@ -1,4 +1,4 @@
-/// Base class for all application-layer exceptions in HTrack.
+/// Base class for all application-layer exceptions in Track_me.
 /// Features catch [AppException] subtypes rather than raw [DioException].
 sealed class AppException implements Exception {
   const AppException({required this.message, this.code});

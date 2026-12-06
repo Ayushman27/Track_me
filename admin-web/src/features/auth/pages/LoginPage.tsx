@@ -89,9 +89,9 @@ export const LoginPage: React.FC = () => {
         {/* Header Block */}
         <div className="flex flex-col items-center mb-8">
           <div className="w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center bg-slate-900 border border-slate-800 shadow-xl mb-4">
-            <img src={logo} alt="HTrack Logo" className="w-12 h-12 object-contain" />
+            <img src={logo} alt="Track_me Logo" className="w-12 h-12 object-contain" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-100 tracking-tight text-center m-0">HTrack Admin</h1>
+          <h1 className="text-2xl font-bold text-slate-100 tracking-tight text-center m-0">Track_me Admin</h1>
           <p className="text-xs text-slate-400 font-medium text-center mt-1.5">
             Management Portal & Dashboard
           </p>
@@ -106,7 +106,7 @@ export const LoginPage: React.FC = () => {
           >
             <input
               type="text"
-              placeholder="e.g. admin@htrack.com or +919876543210"
+              placeholder="e.g. admin@trackme.com or +919876543210"
               {...register('identifier')}
               disabled={isSubmitting}
               autoComplete="username"

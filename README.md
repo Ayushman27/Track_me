@@ -1,6 +1,6 @@
-# HTrack - Enterprise HR Management Platform
+# Track_me - Enterprise HR Management Platform
 
-HTrack is a comprehensive human resource management system designed for modern enterprises. It streamlines HR operations from employee onboarding to payroll, ensuring compliance and maximizing efficiency.
+Track_me is a comprehensive human resource management system designed for modern enterprises. It streamlines HR operations from employee onboarding to payroll, ensuring compliance and maximizing efficiency.
 
 ## 🚀 Key Features
 
@@ -56,7 +56,7 @@ HTrack is a comprehensive human resource management system designed for modern e
 1. Clone the repository:
    ```bash
    git clone <repository-url>
-   cd Htrack-Backend
+   cd Track_me-Backend
    ```
 2. Configure database connection in `application.properties`.
 3. Build and run:
@@ -67,7 +67,7 @@ HTrack is a comprehensive human resource management system designed for modern e
 ### Frontend Setup
 1. Navigate to the frontend directory:
    ```bash
-   cd Htrack
+   cd Track_me
    ```
 2. Install dependencies:
    ```bash

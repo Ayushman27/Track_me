@@ -620,7 +620,7 @@ class _EmployeeDashboardScreenState
                   TileLayer(
                     urlTemplate:
                         'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'com.humantech.htrack',
+                    userAgentPackageName: 'com.humantech.trackme',
                     tileBuilder: isDark
                         ? (context, tileWidget, tile) {
                             return ColorFiltered(

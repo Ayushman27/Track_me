@@ -112,7 +112,7 @@ class _AddEditTaskScreenState extends ConsumerState<AddEditTaskScreen> {
             'limit': 5,
             'addressdetails': 1,
           },
-          options: Options(headers: {'User-Agent': 'HTrack_App/1.0'}),
+          options: Options(headers: {'User-Agent': 'Track_me_App/1.0'}),
         );
 
         if (mounted && response.data is List) {

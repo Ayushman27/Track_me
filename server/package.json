@@ -1,7 +1,7 @@
 {
-  "name": "htrack-backend",
+  "name": "track_me-backend",
   "version": "1.0.0",
-  "description": "Production-ready backend for HTrack Employee Tracking & Management App",
+  "description": "Production-ready backend for Track_me Employee Tracking & Management App",
   "main": "dist/server.js",
   "scripts": {
     "predev": "npx kill-port 3000",

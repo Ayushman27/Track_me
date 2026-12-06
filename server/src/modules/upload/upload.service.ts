@@ -9,7 +9,7 @@ export class UploadService {
     file: Express.Multer.File,
     requestHost: string,
     userId?: string,
-    folder: string = 'htrack'
+    folder: string = 'track_me'
   ) {
     if (!file) {
       throw new AppError('No file uploaded or file format is invalid.', 400);
